@@ -1,0 +1,49 @@
+class Account
+{
+    private string AccountTitle;
+    private int Balance;
+
+    public Account(string title, int balance)
+    {
+        AccountTitle = title;
+        Balance = balance;
+    }
+
+    public void Deposit(int amount)
+    {
+        Balance = Balance + amount;
+        Console.WriteLine("Amount Deposited: " + amount);
+    }
+
+    public void Withdraw(int amount)
+    {
+        if (amount <= Balance)
+        {
+            Balance = Balance - amount;
+            Console.WriteLine("Amount Withdrawn: " + amount);
+        }
+        else
+        {
+            Console.WriteLine("Insufficient Balance!");
+        }
+    }
+
+    public void BalanceAvailable()
+    {
+        Console.WriteLine("Current Balance: " + Balance);
+    }
+}
+
+
+
+class Program
+{
+    static void Main()
+    {
+        Account a = new Account("Hadi", 5000);
+        a.Deposit(1000);
+        a.Withdraw(2000);
+        a.BalanceAvailable();
+    }
+}
+
